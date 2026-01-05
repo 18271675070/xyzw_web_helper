@@ -324,6 +324,32 @@ const encrypted = getEnc('x').encrypt(encoded);
 const decrypted = getEnc('x').decrypt(encrypted);
 ```
 
+#### 4. 独立WebSocket测试工具
+
+项目包含一个独立的WebSocket测试工具 `test_game_ws.js`，用于测试游戏服务器连接、获取角色信息以及维持心跳连接。
+
+**功能特性：**
+- 连接到游戏服务器的WebSocket接口
+- 自动发送心跳包维持连接
+- 请求并获取角色信息
+- 自动重连机制
+- 消息类型处理
+
+**使用方法：**
+```bash
+# 首先安装ws依赖
+npm install ws
+
+# 运行测试
+node test_game_ws.js
+```
+
+**配置参数：**
+- 修改 `test_game_ws.js` 文件中的 `serverUrl` 为你的游戏服务器地址
+- 如需要认证，设置正确的 `token`
+- 心跳间隔：30秒
+- 最大重连尝试次数：5次
+
 ### 调试技巧
 
 1. **浏览器开发工具**：使用Vue DevTools监控组件状态
